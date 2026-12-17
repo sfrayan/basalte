@@ -1,16 +1,35 @@
-# Basalte : un labo d'IA locale à la maison
+![Basalte](assets/banniere.png)
 
-Basalte est un projet perso. L'idée : faire tourner une équipe d'agents IA sur ses propres PC, sans IA payante ni cloud, et leur faire faire du vrai travail (chercher des offres d'emploi, écrire, coder, surveiller les machines), pendant que le fondateur les suit, leur parle et valide ce qui est sensible.
+<p align="center">![Licence MIT](https://img.shields.io/badge/licence-MIT-386BFF) ![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-00D9FF) ![Python](https://img.shields.io/badge/Python-3.11%2B-925CFF) ![IA 100 % locale](https://img.shields.io/badge/IA-100%25%20locale-111B2B)</p>
 
-![La Ruche de Basalte Lab](https://github.com/sfrayan/basalte-lab/raw/main/lab/da/png/planche-basalte-lab.png)
+<p align="center"><b>Un labo d'IA locale à la maison : neuf agents qui travaillent ensemble sur deux PC, sans cloud ni abonnement.</b></p>
 
-## Les machines
+---
 
-| Machine | Carte graphique | Rôle |
+## Sommaire
+- [Ce que c'est](#ce-que-cest)
+- [En images](#en-images)
+- [Comment les parties s'emboîtent](#comment-les-parties-semboîtent)
+- [Les dépôts](#les-dépôts)
+- [Par où commencer](#par-où-commencer)
+- [Documentation](#documentation)
+- [Les principes](#les-principes)
+
+## Ce que c'est
+
+Basalte est un projet perso : faire tourner une **équipe d'agents IA** sur ses propres PC et leur faire faire du vrai travail (chercher des offres d'emploi, écrire, coder, surveiller les machines), pendant que le fondateur les suit, leur parle et valide ce qui est sensible.
+
+- 🐝 **Neuf agents** avec chacun un métier, un caractère et son bot Discord : Nestor, Mentor, Athéna, Héphaïstos, Argos, Talos, Dédale, Calliope, Tirésias.
+- 🎙️ **On leur parle de vive voix** sur Discord, et ils se parlent entre eux.
+- ⚡ **Deux cartes graphiques** (NVIDIA et AMD) travaillent ensemble, et le PC de jeu rend la sienne dès qu'une partie commence.
+- 🛠️ **Un poste de travail** web pour voir ce que fait chaque agent, à la seconde près.
+- 🔒 **Tout reste à la maison** : modèles locaux (Ollama, llama.cpp), rien de payant.
+
+## En images
+
+| La Ruche | L'Atelier | Le contrôleur |
 |---|---|---|
-| **PC-NVIDIA** | RTX 3060, 12 Go | Toujours allumé. Fait tourner le modèle principal (Ollama), les 9 agents Hermes, la Salle, le contrôleur et l'Atelier |
-| **PC-AMD** | RX 6700 XT, 12 Go | Le PC du fondateur. Prête sa carte quand il ne joue pas, et fait tourner Job Hunter |
-| **Portable** | RTX 2060, 6 Go | Prévu pour suivre tout le reste (l'Atelier) |
+| ![La Ruche](assets/la-ruche.png) | ![L'Atelier](assets/atelier.png) | ![Le contrôleur](assets/page-de-controle.png) |
 
 ## Comment les parties s'emboîtent
 
@@ -19,55 +38,52 @@ flowchart LR
   F([Fondateur]) -- écrit --> D[Discord : Basalte Lab]
   F -- parle --> S[Salle vocale]
   F -- suit et valide --> A[Atelier :11600]
-  D --> H[9 agents Hermes : la Ruche]
+  D --> H[9 agents Hermes]
   S --> H
-  A -- lit / hermes kanban --> H
+  A -- lit / pilote --> H
   H -- demandes d'IA --> C[Contrôleur :11500]
-  S -- demandes d'IA --> C
-  C --> N[(Ollama PC-NVIDIA)]
-  C -- quand il est prêté --> M[(Ollama ou llama.cpp PC-AMD)]
-  N <-. fusion RPC .-> M
-  H -- lecture seule --> J[Job Hunter sur PC-AMD]
+  S -- voix, priorité 0 --> C
+  C --> N[(RTX 3060<br/>PC-NVIDIA)]
+  C -- quand il est prêté --> M[(RX 6700 XT<br/>PC-AMD)]
+  N <-.->|fusion des 2 cartes| M
 ```
 
-- Les **agents** (`basalte-lab`) reçoivent le travail sur Discord ou par l'Atelier, se le répartissent sur un tableau de cartes (le kanban de Hermes) et rendent compte.
-- La **Salle** (`basalte-salle`) les fait venir en vocal et transforme les décisions en cartes.
-- Le **contrôleur** (`basalte-cluster`) reçoit toutes les demandes d'IA et les envoie à la bonne carte graphique, ou aux deux à la fois.
-- L'**Atelier** (`basalte-atelier`) montre ce que fait chaque agent, pour de vrai.
-- Les **outils** (`basalte-outils`) installent, sauvegardent et déploient le tout.
+Le détail (machines, dossiers, ports) est dans [docs/architecture.md](docs/architecture.md).
 
 ## Les dépôts
 
-| Dépôt | Ce que c'est |
-|---|---|
-| [basalte-lab](https://github.com/sfrayan/basalte-lab) | La Ruche : 9 agents Hermes, chacun son bot Discord, son métier et son caractère |
-| [basalte-salle](https://github.com/sfrayan/basalte-salle) | La Salle : réunions vocales avec les agents sur Discord |
-| [basalte-cluster](https://github.com/sfrayan/basalte-cluster) | Le contrôleur d'IA : relais, page de contrôle, secours, mode jeu, fusion des 2 cartes |
-| [basalte-atelier](https://github.com/sfrayan/basalte-atelier) | L'Atelier : le poste de travail pour suivre et piloter les agents |
-| [basalte-outils](https://github.com/sfrayan/basalte-outils) | Les outils autour : accès à distance, installation, sauvegarde, déploiement |
-| [jobhunter](https://github.com/sfrayan/jobhunter) | Job Hunter : l'appli de recherche d'emploi, projet à part |
-
-## Historique
-
-| Date | Étape |
-|---|---|
-| 15/12/2026 | Job Hunter devient public. PC-NVIDIA devient un « employé IA » (Hermes + Discord + tâches planifiées), puis une petite équipe de 4 profils |
-| 16/12/2026 | Le serveur Discord d'entreprise et la Ruche : 9 agents, 9 bots, chacun son caractère. Premières réunions vocales. Audit complet du projet |
-| 17/12/2026 | Le contrôleur à deux PC : relais, secours, mode jeu automatique, file à priorités, puis fusion des deux cartes avec llama.cpp (62 jetons/s). L'Atelier. Des agents qui agissent sans demander la permission. Publication en dépôts séparés |
-| 17/12/2026 | Le projet, qui s'appelait d'abord « Odysseus », prend le nom **Basalte** pour ne pas être confondu avec une autre application |
+| | Dépôt | Ce que c'est |
+|---|---|---|
+| 🐝 | [basalte-lab](https://github.com/sfrayan/basalte-lab) | La Ruche : 9 agents Hermes, chacun son bot Discord, son métier et son caractère |
+| 🎙️ | [basalte-salle](https://github.com/sfrayan/basalte-salle) | La Salle : réunions vocales avec les agents, et apartés entre eux |
+| ⚡ | [basalte-cluster](https://github.com/sfrayan/basalte-cluster) | Le contrôleur : relais, file à priorités, mode jeu, fusion des deux cartes |
+| 🛠️ | [basalte-atelier](https://github.com/sfrayan/basalte-atelier) | L'Atelier : salons façon Discord, colonnade de l'équipe, parole directe, validations |
+| 🧰 | [basalte-outils](https://github.com/sfrayan/basalte-outils) | Installation de Hermes, accès à distance, sauvegarde, déploiement |
+| 💼 | [jobhunter](https://github.com/sfrayan/jobhunter) | Job Hunter, l'appli de recherche d'emploi (projet à part) |
 
 ## Par où commencer
 
-1. Installer Ollama et Hermes ([basalte-outils](https://github.com/sfrayan/basalte-outils)).
-2. Monter la Ruche ([basalte-lab](https://github.com/sfrayan/basalte-lab)).
-3. Ajouter, si tu veux, la voix ([basalte-salle](https://github.com/sfrayan/basalte-salle)), le second PC ([basalte-cluster](https://github.com/sfrayan/basalte-cluster)) et la page de suivi ([basalte-atelier](https://github.com/sfrayan/basalte-atelier)).
+1. **Installer Ollama et Hermes** : [basalte-outils](https://github.com/sfrayan/basalte-outils/blob/main/docs/installation-hermes.md).
+2. **Monter la Ruche** : [basalte-lab](https://github.com/sfrayan/basalte-lab/blob/main/docs/installation.md).
+3. **Ajouter ce que tu veux** : la voix ([basalte-salle](https://github.com/sfrayan/basalte-salle)), le second PC ([basalte-cluster](https://github.com/sfrayan/basalte-cluster)), le suivi ([basalte-atelier](https://github.com/sfrayan/basalte-atelier)).
+
+## Documentation
+
+| Page | Contenu |
+|---|---|
+| [Architecture](docs/architecture.md) | Qui parle à qui, où tourne quoi, les ports |
+| [Matériel](docs/materiel.md) | Les trois machines, les mesures, les limites |
+| [Historique](docs/historique.md) | Du premier « employé IA » à la Ruche, jour par jour |
+| [Sécurité et vie privée](docs/securite-et-vie-privee.md) | Ce que les agents ont le droit de faire, ce qui reste à la maison |
+| [Glossaire](docs/glossaire.md) | Agent, âme, carte, aparté, fusion… |
 
 ## Les principes
 
-- **Tout en local.** Pas d'IA payante, pas de cloud. La seule exception assumée : les voix de la Salle (Microsoft Edge).
-- **Rien de secret dans les dépôts.** Les tokens Discord, les codes et les adresses de la maison restent sur les PC.
-- **Les agents avancent seuls**, mais demandent l'accord écrit avant ce qui ne se rattrape pas ou sort de la maison (envoyer, supprimer, payer, installer, changer un réglage).
+- **Tout en local.** Pas d'IA payante, pas de cloud. Seule exception assumée : les voix de la Salle (Microsoft Edge).
+- **Des agents qui avancent seuls**, mais qui demandent l'accord écrit avant ce qui ne se rattrape pas ou sort de la maison.
+- **Rien de secret dans les dépôts.** Ce sont des copies nettoyées du code qui tourne à la maison.
+
 
 ## Licence
 
-MIT
+[MIT](LICENSE)
