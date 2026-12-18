@@ -10,6 +10,9 @@
 | **Coin** | Le dossier de travail personnel d'un agent (`coins\<profil>\`). |
 | **Débordement** | Quand le PC principal est occupé, la demande suivante part sur le second PC. |
 | **Fusion** | Un seul gros modèle réparti sur les deux cartes graphiques, avec llama.cpp RPC. |
+| **Mode travail** | Les deux PC font chacun tourner le modèle avec plusieurs places, et servent les agents en même temps. |
+| **Place** | Une réponse que le moteur d'IA peut écrire en même temps que les autres. |
+| **Veilleur** | Le petit programme sans IA qui surveille le tableau et réveille Nestor au bon moment. |
 | **Hermes** | L'agent open source (Nous Research) qui fait tourner chaque membre de la Ruche. |
 | **Mission** | Un travail confié à Nestor depuis l'Atelier ; il la découpe en cartes. |
 | **Ollama** | Le programme qui fait tourner les modèles d'IA sur la carte graphique. |

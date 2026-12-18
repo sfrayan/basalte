@@ -18,3 +18,11 @@
 - La Salle v2 : neuf esprits distincts, avec leurs pensées privées, une vraie discussion, des actes (cartes) et des apartés vocaux entre agents.
 - L'Atelier, puis sa nouvelle interface façon Discord.
 - Le projet prend le nom de **Basalte** et il est publié en dépôts séparés, avec une vraie documentation.
+
+## 18 décembre 2026 : tout le monde en même temps
+- Le mode travail : chaque PC fait tourner son serveur llama.cpp avec plusieurs places, et les deux cartes servent les agents en même temps (97 jetons/s pour 6 demandes).
+- Chaque agent revient sur la même carte, où sa consigne reste en cache.
+- Le Veilleur remplace les horaires : Nestor est réveillé dès qu'il se passe quelque chose.
+- Les agents tiennent seuls leur première réunion vocale.
+- L'Atelier devient une application installable, avec la dictée vocale locale.
+- Tout est renommé Basalte sur les deux PC (tâches planifiées, pare-feu, dossiers).

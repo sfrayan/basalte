@@ -21,7 +21,7 @@ Basalte est un projet perso : faire tourner une **équipe d'agents IA** sur ses 
 
 - 🐝 **Neuf agents** avec chacun un métier, un caractère et son bot Discord : Nestor, Mentor, Athéna, Héphaïstos, Argos, Talos, Dédale, Calliope, Tirésias.
 - 🎙️ **On leur parle de vive voix** sur Discord, et ils se parlent entre eux.
-- ⚡ **Deux cartes graphiques** (NVIDIA et AMD) travaillent ensemble, et le PC de jeu rend la sienne dès qu'une partie commence.
+- ⚡ **Deux cartes graphiques** (NVIDIA et AMD) répondent aux agents en même temps, et le PC de jeu rend la sienne dès qu'une partie commence.
 - 🛠️ **Un poste de travail** web pour voir ce que fait chaque agent, à la seconde près.
 - 🔒 **Tout reste à la maison** : modèles locaux (Ollama, llama.cpp), rien de payant.
 
@@ -43,9 +43,8 @@ flowchart LR
   A -- lit / pilote --> H
   H -- demandes d'IA --> C[Contrôleur :11500]
   S -- voix, priorité 0 --> C
-  C --> N[(RTX 3060<br/>PC-NVIDIA)]
-  C -- quand il est prêté --> M[(RX 6700 XT<br/>PC-AMD)]
-  N <-.->|fusion des 2 cartes| M
+  C --> N[(llama.cpp · RTX 3060<br/>PC-NVIDIA · 4 places)]
+  C -- quand il est prêté --> M[(llama.cpp · RX 6700 XT<br/>PC-AMD · 3 places)]
 ```
 
 Le détail (machines, dossiers, ports) est dans [docs/architecture.md](docs/architecture.md).
@@ -56,8 +55,8 @@ Le détail (machines, dossiers, ports) est dans [docs/architecture.md](docs/arch
 |---|---|---|
 | 🐝 | [basalte-lab](https://github.com/sfrayan/basalte-lab) | La Ruche : 9 agents Hermes, chacun son bot Discord, son métier et son caractère |
 | 🎙️ | [basalte-salle](https://github.com/sfrayan/basalte-salle) | La Salle : réunions vocales avec les agents, et apartés entre eux |
-| ⚡ | [basalte-cluster](https://github.com/sfrayan/basalte-cluster) | Le contrôleur : relais, file à priorités, mode jeu, fusion des deux cartes |
-| 🛠️ | [basalte-atelier](https://github.com/sfrayan/basalte-atelier) | L'Atelier : salons façon Discord, colonnade de l'équipe, parole directe, validations |
+| ⚡ | [basalte-cluster](https://github.com/sfrayan/basalte-cluster) | Le contrôleur : les deux PC en même temps, file à priorités, mode jeu, fusion |
+| 🛠️ | [basalte-atelier](https://github.com/sfrayan/basalte-atelier) | L'Atelier : salons façon Discord, colonnade, parole directe, dictée, application installable |
 | 🧰 | [basalte-outils](https://github.com/sfrayan/basalte-outils) | Installation de Hermes, accès à distance, sauvegarde, déploiement |
 | 💼 | [jobhunter](https://github.com/sfrayan/jobhunter) | Job Hunter, l'appli de recherche d'emploi (projet à part) |
 
